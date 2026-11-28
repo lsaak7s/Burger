@@ -1,7 +1,5 @@
 import styled from 'styled-components';
 
-const weight = 600;
-
 export const HeaderConteiner = styled.header`
   display: flex;
   justify-content: center; /* Joga o logo pra esquerda e o menu pra direita */
@@ -25,7 +23,6 @@ export const Nav = styled.nav`
     align-items: center;
 
     font-size: 30px; /* 35px era muito grande, na foto é menor */
-    font-weight: ${weight};
 
     color: rgb(255, 255, 255);
 

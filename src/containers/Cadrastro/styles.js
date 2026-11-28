@@ -35,37 +35,44 @@ export const RightConteiner = styled.div`
 `;
 
 export const Title = styled.div`
-  width: 80%;
   display: flex;
   flex-direction: column;
   align-items: center;
 
+  width: 80%;
+
   h1 {
-    color: #000000;
-    font-size: 4vw;
-    margin: 0; /* <--- Tira o espaço gigante do navegador */
     line-height: 1.1; /* <--- Junta as linhas se o texto quebrar */
     text-align: center;
+    margin: 0; /* <--- Tira o espaço gigante do navegador */
+
+    font-size: 4vw;
+    color: #000000;
   }
 
   p {
-    color: #000000;
+    text-align: center;
+
     font-size: 3vw;
     margin: 0; /* <--- Tira a margem do parágrafo */
-    text-align: center;
+
+    color: #000000;
   }
 `;
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
+
   gap: 2vh;
 `;
 export const InputContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+
   min-height: 14vh; /* reserva espaço para o input e a mensagem */
   gap: 4vh;
+
   Input {
     height: 9vh;
     width: 30vw;
