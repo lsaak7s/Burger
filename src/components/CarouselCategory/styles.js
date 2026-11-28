@@ -1,7 +1,5 @@
 import styled from 'styled-components';
 
-const weight = 700;
-
 export const ContainerCarrocel = styled.div`
   display: flex;
   flex-direction: column;
@@ -18,7 +16,6 @@ export const ContainerCarrocel = styled.div`
 export const Title = styled.h2`
   text-align: center;
   font-size: 60px;
-  font-weight: ${weight};
 
   margin: 30px;
   position: relative;
