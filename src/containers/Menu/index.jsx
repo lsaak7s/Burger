@@ -5,7 +5,13 @@ import { Footer } from '../../components/footer';
 import { Header } from '../../components/Header';
 import { api } from '../../services/api';
 import { formatPrice } from '../../utils/formatprice';
-import { Container, Banner, CategoryMenu, ProductConteiner } from './styles';
+import {
+  Container,
+  Banner,
+  CategoryMenu,
+  ProductConteiner,
+  ButtonCategory,
+} from './styles';
 
 export function Menu() {
   const [categories, setCategories] = useState([]);
@@ -47,7 +53,11 @@ export function Menu() {
           <br /> <span>Esse cardápio está irresistível!</span>
         </h1>
       </Banner>
-      <CategoryMenu></CategoryMenu>
+      <CategoryMenu>
+        {categories.map((category) => (
+          <ButtonCategory key={category.id}>{category.name}</ButtonCategory>
+        ))}
+      </CategoryMenu>
       <ProductConteiner>
         {products.map((products) => (
           <CardProducts products={products} key={products.id} />

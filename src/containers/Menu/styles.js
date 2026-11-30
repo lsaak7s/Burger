@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 import logoMenu from '../../assets/logoMenu.jpg';
@@ -50,6 +51,7 @@ export const Banner = styled.div`
   }
 `;
 export const CategoryMenu = styled.div``;
+export const ButtonCategory = styled(Link)``;
 export const ProductConteiner = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
