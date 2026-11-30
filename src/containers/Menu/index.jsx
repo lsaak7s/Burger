@@ -36,6 +36,7 @@ export function Menu() {
 
     loadCategoris();
     loadProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <Container>
