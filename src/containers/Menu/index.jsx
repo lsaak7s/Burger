@@ -1,8 +1,42 @@
+import { useState, useEffect } from 'react';
+
 import { Footer } from '../../components/footer';
 import { Header } from '../../components/Header';
+import { api } from '../../services/api';
+import { formatPrice } from '../../utils/formatprice';
 import { Container, Banner, CategoryMenu, ProductConteiner } from './styles';
 
 export function Menu() {
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    async function loadCategoris() {
+      const { data } = await api.get('/listCategories');
+      setCategories(data);
+    }
+
+    async function loadProducts() {
+      const { data } = await api.get('/listProducts');
+
+      const onlyProduct = data.map((product) => {
+        return {
+          ...product,
+          currentValue: formatPrice(product.price),
+          ...product,
+        };
+      });
+      setProducts(onlyProduct);
+
+      console.log(data);
+    }
+
+    console.log(categories);
+    console.log(products);
+
+    loadCategoris();
+    loadProducts();
+  }, []);
   return (
     <Container>
       <Header />
