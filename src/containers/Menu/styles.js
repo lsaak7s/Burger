@@ -52,7 +52,7 @@ export const Banner = styled.div`
 export const CategoryMenu = styled.div``;
 export const ProductConteiner = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   justify-content: center;
 
   max-width: 1280px;

@@ -49,8 +49,8 @@ export function Menu() {
       </Banner>
       <CategoryMenu></CategoryMenu>
       <ProductConteiner>
-        {products.map((product) => (
-          <CardProducts product={product} key={product.id} />
+        {products.map((products) => (
+          <CardProducts products={products} key={products.id} />
         ))}
       </ProductConteiner>
 

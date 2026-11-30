@@ -5,6 +5,7 @@ import { Container, CardImg } from './styles';
 
 export function CardProducts({ products }) {
   console.log(products);
+  if (!products) return null;
   return (
     <Container>
       <CardImg src={products.url} alt={products.name} />
