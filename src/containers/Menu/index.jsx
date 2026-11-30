@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 
+import { CardProducts } from '../../components/CardProducts';
 import { Footer } from '../../components/footer';
 import { Header } from '../../components/Header';
 import { api } from '../../services/api';
@@ -19,20 +20,17 @@ export function Menu() {
     async function loadProducts() {
       const { data } = await api.get('/listProducts');
 
-      const onlyProduct = data.map((product) => {
+      const NewProducts = data.map((product) => {
         return {
-          ...product,
           currentValue: formatPrice(product.price),
           ...product,
         };
       });
-      setProducts(onlyProduct);
-
+      setProducts(NewProducts);
+      console.log(categories);
+      console.log(products);
       console.log(data);
     }
-
-    console.log(categories);
-    console.log(products);
 
     loadCategoris();
     loadProducts();
@@ -50,7 +48,11 @@ export function Menu() {
         </h1>
       </Banner>
       <CategoryMenu></CategoryMenu>
-      <ProductConteiner></ProductConteiner>
+      <ProductConteiner>
+        {products.map((product) => (
+          <CardProducts product={product} key={product.id} />
+        ))}
+      </ProductConteiner>
 
       <Footer />
     </Container>
