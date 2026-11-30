@@ -33,14 +33,10 @@ export function Menu() {
         };
       });
       setProducts(NewProducts);
-      console.log(categories);
-      console.log(products);
-      console.log(data);
     }
 
     loadCategoris();
     loadProducts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <Container>

@@ -16,6 +16,7 @@ export const Banner = styled.div`
   min-height: 480px;
   width: 100%;
   position: relative;
+
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -50,7 +51,15 @@ export const Banner = styled.div`
     }
   }
 `;
-export const CategoryMenu = styled.div``;
+export const CategoryMenu = styled.div`
+  display: flex;
+  justify-content: center;
+
+  font-size: 25px;
+  padding-top: 30px;
+  margin-top: 20px;
+  gap: 30px;
+`;
 export const ButtonCategory = styled(Link)``;
 export const ProductConteiner = styled.div`
   display: grid;
@@ -60,7 +69,6 @@ export const ProductConteiner = styled.div`
   max-width: 1280px;
 
   margin: 50px auto;
-  padding: 40px;
 
-  gap: 60px;
+  gap: 30px;
 `;
