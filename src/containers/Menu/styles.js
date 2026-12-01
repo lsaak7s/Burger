@@ -60,7 +60,10 @@ export const CategoryMenu = styled.div`
   margin-top: 20px;
   gap: 30px;
 `;
-export const ButtonCategory = styled(Link)``;
+export const ButtonCategory = styled.button`
+  color: ${(props) => (props.$isActive ? '#9758a6' : '#61a120')}; // Exemplo de cores
+  border-bottom: ${(props) => (props.$isActive ? '2px solid #9758a6' : 'none')};
+`;
 export const ProductConteiner = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);

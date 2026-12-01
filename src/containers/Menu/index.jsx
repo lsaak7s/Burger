@@ -28,10 +28,14 @@ export function Menu() {
     activeCategory === 0
       ? products
       : products.filter((product) => {
-          // Log para debug (pode apagar depois que funcionar)
-          // console.log(`Produto: ${product.name} | Categoria do Produto: ${product.category_id} | Categoria Ativa: ${activeCategory}`);
+          // Pega o ID da categoria do produto de qualquer jeito que ele venha
+          const productCategoryId =
+            product.category_id ||
+            (product.category && product.category.id) ||
+            product.CategoryId;
 
-          return product.category_id == activeCategory;
+          // Compara ignorando se é texto ou número
+          return String(productCategoryId) === String(activeCategory);
         });
 
   // 2. No useEffect, vamos garantir que ele não pegue o ID 1 por engano se você quer filtrar
