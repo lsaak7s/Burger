@@ -23,70 +23,13 @@ export function Menu() {
   const navigate = useNavigate();
   const { search } = useLocation();
 
-  // FILTRO INTELIGENTE COM FALLBACK
-  // Se o banco estiver inconsistente, ele organiza os produtos pelo nome deles!
+  // Filtragem limpa, direta e nativa por ID
   const filteredProducts =
     activeCategory === 0
       ? products
-      : products.filter((product) => {
-          const categoryObj = categories.find((c) => c.id === activeCategory);
-          if (!categoryObj) return false;
-
-          const categoryName = categoryObj.name.toLowerCase();
-          const productName = product.name.toLowerCase();
-
-          // Organização inteligente por texto (Garante que funciona mesmo com banco bagunçado)
-          if (categoryName.includes('entrada')) {
-            return [
-              'salada',
-              'bruschetta',
-              'caraccio',
-              'ceviche',
-              'queijo',
-              'croquete',
-              'pastel',
-              'tartine',
-              'bolinho',
-            ].some((keyword) => productName.includes(keyword));
-          }
-          if (categoryName.includes('hamb') || categoryName.includes('burg')) {
-            return (
-              productName.includes('x-') ||
-              productName.includes('salada') ||
-              productName.includes('bacon') ||
-              productName.includes('duplo')
-            );
-          }
-          if (categoryName.includes('bebida')) {
-            return [
-              'refrigerante',
-              'água',
-              'suco',
-              'café',
-              'chá',
-              'láctea',
-              'coquetel',
-              'alcoólica',
-              'energético',
-            ].some((keyword) => productName.includes(keyword));
-          }
-          if (categoryName.includes('sobremesa')) {
-            return [
-              'bolo',
-              'sorvete',
-              'pudin',
-              'mousse',
-              'gelatina',
-              'torta',
-              'doce',
-              'pavê',
-              'cheesecake',
-            ].some((keyword) => productName.includes(keyword));
-          }
-
-          // Fallback padrão se não cair em nenhum caso
-          return String(product.category_id) === String(activeCategory);
-        });
+      : products.filter(
+          (product) => String(product.category_id) === String(activeCategory)
+        );
 
   // Carrega os dados da API
   useEffect(() => {
@@ -109,7 +52,7 @@ export function Menu() {
     loadData();
   }, []);
 
-  // Monitora os cliques e sincroniza com a URL
+  // Sincroniza a categoria ativa com a URL do navegador
   useEffect(() => {
     const queryParams = new URLSearchParams(search);
     const categoryIdFromUrl = queryParams.get('category');
