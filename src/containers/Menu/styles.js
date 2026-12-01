@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 import logoMenu from '../../assets/logoMenu.jpg';
@@ -15,6 +16,7 @@ export const Banner = styled.div`
   min-height: 480px;
   width: 100%;
   position: relative;
+
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -49,5 +51,27 @@ export const Banner = styled.div`
     }
   }
 `;
-export const CategoryMenu = styled.div``;
-export const ProductConteiner = styled.div``;
+export const CategoryMenu = styled.div`
+  display: flex;
+  justify-content: center;
+
+  font-size: 25px;
+  padding-top: 30px;
+  margin-top: 20px;
+  gap: 30px;
+`;
+export const ButtonCategory = styled.button`
+  color: ${(props) => (props.$isActive ? '#9758a6' : '#61a120')}; // Exemplo de cores
+  border-bottom: ${(props) => (props.$isActive ? '2px solid #9758a6' : 'none')};
+`;
+export const ProductConteiner = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-content: center;
+
+  max-width: 1280px;
+
+  margin: 50px auto;
+
+  gap: 30px;
+`;
