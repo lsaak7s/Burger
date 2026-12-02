@@ -50,21 +50,28 @@ export const ContainerIteis = styled.div`
 
   margin-top: 0 auto;
   padding: 10px;
+`;
 
-  p {
-    width: 60%;
+export const CategoryNameButton = styled.p`
+  width: 60%;
 
-    margin: 10px;
-    padding: 12px;
+  margin: 10px;
+  padding: 12px;
 
-    margin-top: auto;
+  margin-top: auto;
 
-    border-radius: 15px;
+  border-radius: 15px;
 
-    font-size: 17px;
-    text-align: center;
+  font-size: 17px;
+  text-align: center;
 
-    color: white;
-    background: rgba(0, 0, 0, 0.7);
+  color: rgb(255, 255, 255);
+  background: rgba(0, 0, 0, 0.7);
+
+  &&:hover {
+    background-color: rgb(107, 73, 32);
+  }
+  &:active {
+    opacity: 0.8; /* Efeito visual de clique */
   }
 `;

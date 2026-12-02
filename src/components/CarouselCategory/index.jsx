@@ -2,9 +2,15 @@ import { useState, useEffect } from 'react';
 import CarouselModule from 'react-multi-carousel';
 const Carousel = CarouselModule.default || CarouselModule;
 import 'react-multi-carousel/lib/styles.css';
+import { useNavigate } from 'react-router-dom';
 
 import { api } from '../../services/api';
-import { ContainerCarrocel, Title, ContainerIteis } from './styles';
+import {
+  ContainerCarrocel,
+  Title,
+  ContainerIteis,
+  CategoryNameButton,
+} from './styles';
 
 export function CarouselCategory() {
   const [categories, setCategories] = useState([]);
@@ -38,12 +44,15 @@ export function CarouselCategory() {
     },
   };
   /*console.log({
+
     ContainerCarrocel: typeof ContainerCarrocel,
     Title: typeof Title,
     Carousel: typeof Carousel,
     ConteinerIteis: typeof ConteinerIteis,
   });
   console.log('Carousel', Carousel, '→ default:', Carousel && Carousel.default);*/
+  const navigate = useNavigate();
+
   return (
     <ContainerCarrocel>
       <Title>Categorias</Title>
@@ -56,7 +65,13 @@ export function CarouselCategory() {
         {categories &&
           categories.map((category) => (
             <ContainerIteis key={category.id} imageUrl={category.url}>
-              <p>{category.name}</p>
+              <CategoryNameButton
+                onClick={() =>
+                  navigate('/Menu', `/Menu?category=${category.id}`)
+                }
+              >
+                {category.name}
+              </CategoryNameButton>
             </ContainerIteis>
           ))}
       </Carousel>
