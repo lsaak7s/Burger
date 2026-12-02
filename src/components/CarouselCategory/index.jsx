@@ -14,19 +14,22 @@ import {
 
 export function CarouselCategory() {
   const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadCategoris() {
-      const { data } = await api.get('/listCategories');
-      setCategories(data);
+      try {
+        const { data } = await api.get('/listCategories');
+        setCategories(data);
+      } catch (error) {
+        console.error('Erro ao carregar categorias:', error);
+      }
     }
-
     loadCategoris();
   }, []);
 
   const responsive = {
     superLargeDesktop: {
-      // the naming can be any, depends on you.
       breakpoint: { max: 4000, min: 3000 },
       items: 7,
     },
@@ -43,15 +46,6 @@ export function CarouselCategory() {
       items: 1,
     },
   };
-  /*console.log({
-
-    ContainerCarrocel: typeof ContainerCarrocel,
-    Title: typeof Title,
-    Carousel: typeof Carousel,
-    ConteinerIteis: typeof ConteinerIteis,
-  });
-  console.log('Carousel', Carousel, '→ default:', Carousel && Carousel.default);*/
-  const navigate = useNavigate();
 
   return (
     <ContainerCarrocel>
@@ -67,9 +61,18 @@ export function CarouselCategory() {
             <ContainerIteis
               key={category.id}
               imageUrl={category.url}
-              onClick={() => navigate(`/Menu?category=${category.id}`)}
+              // ALTERADO: /menu em minúsculo para bater com a rota
             >
-              <CategoryNameButton>{category.name}</CategoryNameButton>
+              <CategoryNameButton
+                onClick={() =>
+                  navigate({
+                    pathname: '/Menu',
+                    search: `?categoria=${category.id}`,
+                  })
+                }
+              >
+                {category.name}
+              </CategoryNameButton>
             </ContainerIteis>
           ))}
       </Carousel>

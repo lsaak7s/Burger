@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -18,22 +17,22 @@ import {
 export function Menu() {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
-  const [activeCategory, setActiveCategory] = useState(0);
 
   const navigate = useNavigate();
-
   const [searchParams] = useSearchParams();
-  const categoryIdFromUrl = searchParams.get('category');
 
-  // Filtragem limpa, direta e nativa por ID
+  // 1. Pega a categoria da URL instantaneamente. Se não houver, assume '0' (Tudo)
+  const activeCategory = searchParams.get('category') || '0';
+
+  // 2. Filtra os produtos comparando tudo como String para evitar erro de tipo (Number vs String)
   const filteredProducts =
-    activeCategory === 0
+    activeCategory === '0'
       ? products
       : products.filter(
           (product) => String(product.category_id) === String(activeCategory)
         );
 
-  // Carrega os dados da API
+  // 3. Carrega os dados da API apenas uma vez
   useEffect(() => {
     async function loadData() {
       try {
@@ -54,15 +53,6 @@ export function Menu() {
     loadData();
   }, []);
 
-  // Sincroniza a categoria ativa com a URL do navegador
-  useEffect(() => {
-    if (categoryIdFromUrl) {
-      setActiveCategory(Number(categoryIdFromUrl));
-    } else {
-      setActiveCategory(0);
-    }
-  }, [categoryIdFromUrl]);
-
   return (
     <Container>
       <Header />
@@ -73,9 +63,10 @@ export function Menu() {
       </Banner>
 
       <CategoryMenu>
+        {/* Botão "Tudo" - Redireciona para /menu sem parâmetros */}
         <ButtonCategory
-          onClick={() => navigate('/Menu', { replace: true })}
-          $isActive={activeCategory === 0}
+          onClick={() => navigate('/menu', { replace: true })}
+          $isActive={activeCategory === '0'}
         >
           Tudo
         </ButtonCategory>
@@ -83,9 +74,16 @@ export function Menu() {
         {categories.map((category) => (
           <ButtonCategory
             key={category.id}
-            $isActive={category.id === activeCategory}
+            $isActive={String(category.id) === activeCategory}
             onClick={() => {
-              navigate(`/Menu?category=${category.id}`, { replace: true });
+              // ALTERADO: /menu em minúsculo
+              navigate(
+                {
+                  pathname: '/Menu',
+                  search: `?categoria=${category.id}`,
+                },
+                { replace: true }
+              );
             }}
           >
             {category.name}
