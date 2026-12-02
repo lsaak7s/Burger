@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+
 import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 

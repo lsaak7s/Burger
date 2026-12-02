@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -22,54 +23,47 @@ export function Menu() {
   const navigate = useNavigate();
   const { search } = useLocation();
 
-  // 1. Mude a lógica do filtro para usar 0 como o "Mostrar Tudo"
-  // E use "==" em vez de "===" para não ter erro de Texto vs Número
+  // Filtragem limpa, direta e nativa por ID
   const filteredProducts =
     activeCategory === 0
       ? products
-      : products.filter((product) => {
-          // Pega o ID da categoria do produto de qualquer jeito que ele venha
-          const productCategoryId =
-            product.category_id ||
-            (product.category && product.category.id) ||
-            product.CategoryId;
+      : products.filter(
+          (product) => String(product.category_id) === String(activeCategory)
+        );
 
-          // Compara ignorando se é texto ou número
-          return String(productCategoryId) === String(activeCategory);
-        });
-
-  // 2. No useEffect, vamos garantir que ele não pegue o ID 1 por engano se você quer filtrar
+  // Carrega os dados da API
   useEffect(() => {
     async function loadData() {
-      const { data: categoriesData } = await api.get('/listCategories');
-      const { data: productsData } = await api.get('/listProducts');
+      try {
+        const { data: categoriesData } = await api.get('/listCategories');
+        const { data: productsData } = await api.get('/listProducts');
 
-      const NewProducts = productsData.map((product) => ({
-        currentValue: formatPrice(product.price),
-        ...product,
-      }));
+        const NewProducts = productsData.map((product) => ({
+          currentValue: formatPrice(product.price),
+          ...product,
+        }));
 
-      setCategories(categoriesData);
-      setProducts(NewProducts);
-
-      const queryParams = new URLSearchParams(search);
-      const categoryIdFromUrl = queryParams.get('category');
-
-      if (categoryIdFromUrl) {
-        setActiveCategory(Number(categoryIdFromUrl));
-      } else if (categoriesData.length > 0) {
-        // Se você quer que a página comece mostrando TUDO:
-        // setActiveCategory(0);
-
-        // Se quer que comece filtrado na primeira categoria:
-        setActiveCategory(categoriesData[0].id);
+        setCategories(categoriesData);
+        setProducts(NewProducts);
+      } catch (error) {
+        console.error('Erro ao carregar dados da API:', error);
       }
     }
     loadData();
   }, []);
 
-  console.log('ID Ativo:', activeCategory);
-  console.log('Produtos Atuais:', products);
+  // Sincroniza a categoria ativa com a URL do navegador
+  useEffect(() => {
+    const queryParams = new URLSearchParams(search);
+    const categoryIdFromUrl = queryParams.get('category');
+
+    if (categoryIdFromUrl) {
+      setActiveCategory(Number(categoryIdFromUrl));
+    } else {
+      setActiveCategory(0);
+    }
+  }, [search]);
+
   return (
     <Container>
       <Header />
@@ -80,9 +74,8 @@ export function Menu() {
       </Banner>
 
       <CategoryMenu>
-        {/* Botão opcional para mostrar TUDO */}
         <ButtonCategory
-          onClick={() => setActiveCategory(0)}
+          onClick={() => navigate('/Menu', { replace: true })}
           $isActive={activeCategory === 0}
         >
           Tudo
@@ -93,9 +86,7 @@ export function Menu() {
             key={category.id}
             $isActive={category.id === activeCategory}
             onClick={() => {
-              // ✅ Forma mais segura e simples de navegar
               navigate(`/Menu?category=${category.id}`, { replace: true });
-              setActiveCategory(category.id);
             }}
           >
             {category.name}
