@@ -1,4 +1,4 @@
-import { Link as ReactLink } from 'react-router';
+import { Link as ReactLink } from 'react-router-dom';
 import styled from 'styled-components';
 
 import fundo from '../../assets/fundo1.jpg';
@@ -125,7 +125,7 @@ export const p = styled.button`
   font-weight: 500;
 `;
 
-export const Link = styled(ReactLink)`
+export const RouterLink = styled(ReactLink)`
   text-decoration: none;
   color: #000000;
 `;
