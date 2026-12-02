@@ -64,14 +64,12 @@ export function CarouselCategory() {
       >
         {categories &&
           categories.map((category) => (
-            <ContainerIteis key={category.id} imageUrl={category.url}>
-              <CategoryNameButton
-                onClick={() =>
-                  navigate('/Menu', `/Menu?category=${category.id}`)
-                }
-              >
-                {category.name}
-              </CategoryNameButton>
+            <ContainerIteis
+              key={category.id}
+              imageUrl={category.url}
+              onClick={() => navigate(`/Menu?category=${category.id}`)}
+            >
+              <CategoryNameButton>{category.name}</CategoryNameButton>
             </ContainerIteis>
           ))}
       </Carousel>

@@ -68,7 +68,7 @@ export const CategoryNameButton = styled.p`
   color: rgb(255, 255, 255);
   background: rgba(0, 0, 0, 0.7);
 
-  &&:hover {
+  &:hover {
     background-color: rgb(107, 73, 32);
   }
   &:active {

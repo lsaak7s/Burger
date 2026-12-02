@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { CardProducts } from '../../components/CardProducts';
 import { Footer } from '../../components/footer';
@@ -21,7 +21,9 @@ export function Menu() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   const navigate = useNavigate();
-  const { search } = useLocation();
+
+  const [searchParams] = useSearchParams();
+  const categoryIdFromUrl = searchParams.get('category');
 
   // Filtragem limpa, direta e nativa por ID
   const filteredProducts =
@@ -54,15 +56,12 @@ export function Menu() {
 
   // Sincroniza a categoria ativa com a URL do navegador
   useEffect(() => {
-    const queryParams = new URLSearchParams(search);
-    const categoryIdFromUrl = queryParams.get('category');
-
     if (categoryIdFromUrl) {
       setActiveCategory(Number(categoryIdFromUrl));
     } else {
       setActiveCategory(0);
     }
-  }, [search]);
+  }, [categoryIdFromUrl]);
 
   return (
     <Container>
