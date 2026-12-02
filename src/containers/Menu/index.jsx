@@ -65,7 +65,7 @@ export function Menu() {
       <CategoryMenu>
         {/* Botão "Tudo" - Redireciona para /menu sem parâmetros */}
         <ButtonCategory
-          onClick={() => navigate('/menu', { replace: true })}
+          onClick={() => navigate('/Menu', { replace: true })}
           $isActive={activeCategory === '0'}
         >
           Tudo
@@ -74,16 +74,10 @@ export function Menu() {
         {categories.map((category) => (
           <ButtonCategory
             key={category.id}
-            $isActive={String(category.id) === activeCategory}
+            $isActive={String(category.id) === String(activeCategory)}
             onClick={() => {
               // ALTERADO: /menu em minúsculo
-              navigate(
-                {
-                  pathname: '/Menu',
-                  search: `?categoria=${category.id}`,
-                },
-                { replace: true }
-              );
+              navigate(`/Menu?category=${category.id}`, { replace: true });
             }}
           >
             {category.name}
@@ -92,8 +86,8 @@ export function Menu() {
       </CategoryMenu>
 
       <ProductConteiner>
-        {filteredProducts.map((products) => (
-          <CardProducts products={products} key={products.id} />
+        {filteredProducts.map((product) => (
+          <CardProducts products={product} key={product.id} />
         ))}
       </ProductConteiner>
       <Footer />

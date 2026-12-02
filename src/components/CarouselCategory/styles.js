@@ -52,7 +52,7 @@ export const ContainerIteis = styled.div`
   padding: 10px;
 `;
 
-export const CategoryNameButton = styled.p`
+export const CategoryNameButton = styled.button`
   width: 60%;
 
   margin: 10px;

@@ -62,14 +62,20 @@ export function CarouselCategory() {
               key={category.id}
               imageUrl={category.url}
               // ALTERADO: /menu em minúsculo para bater com a rota
+              //onClick={() => navigate(`/Menu?category=${category.id}`)}
             >
               <CategoryNameButton
-                onClick={() =>
+                /*onClick={() =>
                   navigate({
                     pathname: '/Menu',
-                    search: `?categoria=${category.id}`,
+                    search: `?category=${category.id}`,
                   })
-                }
+                }*/
+                type="button" // Importante para botões dentro de forms ou carrosséis
+                onClick={() => {
+                  console.log('Clicou!');
+                  navigate(`/Menu?category=${category.id}`);
+                }}
               >
                 {category.name}
               </CategoryNameButton>
