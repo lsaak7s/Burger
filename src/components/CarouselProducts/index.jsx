@@ -16,20 +16,18 @@ export function CarouselProducts() {
       const { data } = await api.get('/listProducts');
 
       const onlyOffers = data
-        .filter((product) => product.offer)
-        .map((product) => {
+        .filter((products) => products.offer)
+        .map((products) => {
           return {
-            ...product,
-            currentValue: formatPrice(product.price),
+            ...products,
+            currentValue: formatPrice(products.price),
           };
         });
       setOffers(onlyOffers);
-      console.log(onlyOffers);
-      console.log(offers);
+
       console.log(data);
     }
     loadProducts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const responsive = {
@@ -51,13 +49,7 @@ export function CarouselProducts() {
       items: 1,
     },
   };
-  /*console.log({
-    ContainerCarrocel: typeof ContainerCarrocel,
-    Title: typeof Title,
-    Carousel: typeof Carousel,
-    ConteinerIteis: typeof ConteinerIteis,
-  });
-  console.log('Carousel', Carousel, '→ default:', Carousel && Carousel.default);*/
+
   return (
     <ContainerCarrocel>
       <Title>Ofertas do dia</Title>

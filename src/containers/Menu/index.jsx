@@ -92,8 +92,8 @@ export function Menu() {
       </CategoryMenu>
 
       <ProductConteiner>
-        {filteredProducts.map((product) => (
-          <CardProducts product={product} key={product.id} />
+        {filteredProducts.map((products) => (
+          <CardProducts products={products} key={products.id} />
         ))}
       </ProductConteiner>
       <Footer />
