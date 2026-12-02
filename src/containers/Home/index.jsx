@@ -15,8 +15,8 @@ export function Home() {
 
       <CarouselContainer>
         <section>
-          <CarouselProducts />
           <CarouselCategory />
+          <CarouselProducts />
         </section>
       </CarouselContainer>
       <Footer />

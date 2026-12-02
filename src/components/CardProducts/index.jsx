@@ -3,18 +3,17 @@ import PropTypes from 'prop-types';
 import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 
-// ✅ Mudei de "products" para "product" (singular)
-export function CardProducts({ product }) {
-  console.log(product); // Agora vai aparecer o objeto certo!
+export function CardProducts({ products }) {
+  console.log(products); // Agora vai aparecer o objeto certo!
 
-  if (!product) return null;
+  if (!products) return null;
 
   return (
     <Container>
-      <CardImg src={product.url} alt={product.name} />
+      <CardImg src={products.url} alt={products.name} />
       <div>
-        <p>{product.name}</p>
-        <strong>{product.currentValue}</strong>
+        <p>{products.name}</p>
+        <strong>{products.currentValue}</strong>
       </div>
       <CardButton />
     </Container>
@@ -23,5 +22,5 @@ export function CardProducts({ product }) {
 
 // ✅ Corrigi de .prototype para .propTypes
 CardProducts.propTypes = {
-  product: PropTypes.object,
+  products: PropTypes.object,
 };

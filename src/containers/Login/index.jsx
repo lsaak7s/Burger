@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom'; // ✅ CORRETO
 import { toast } from 'react-toastify';
 import * as yup from 'yup';
 
@@ -17,7 +17,7 @@ import {
   PasswordBox,
   ShowPasswordButton,
   Input,
-  Link,
+  RouterLink,
 } from './styles';
 
 export function Login() {
@@ -102,7 +102,9 @@ export function Login() {
           <InputContainer>
             <Button type="submit">Entrar</Button>
             <p>
-              <Link to="../Cadrastro">Ainda Não Tem uma Conta? please. </Link>
+              <RouterLink to="/Cadrastro">
+                Ainda Não Tem uma Conta? please.{' '}
+              </RouterLink>
             </p>
           </InputContainer>
         </Form>
