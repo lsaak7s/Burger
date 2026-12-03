@@ -4,18 +4,21 @@ import { RouterProvider } from 'react-router-dom';
 import { ToastContainer, Bounce } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+import AppProvider from './hooks';
 import { router } from './routes';
 import GlobalStyle from './styles/globalStyle.js';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
-    <ToastContainer
-      theme="auto"
-      autoClose={2000}
-      position="top-right"
-      transition={Bounce}
-    />
-    <GlobalStyle />
+    <AppProvider>
+      <RouterProvider router={router} />
+      <ToastContainer
+        theme="auto"
+        autoClose={2000}
+        position="top-right"
+        transition={Bounce}
+      />
+      <GlobalStyle />
+    </AppProvider>
   </StrictMode>
 );
