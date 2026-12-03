@@ -1,4 +1,4 @@
-import { Link as ReactLink } from 'react-router';
+import { Link as ReactLink } from 'react-router-dom';
 import styled from 'styled-components';
 
 import fundo from '../../assets/fundo1.jpg';
