@@ -12,11 +12,22 @@ export const HeaderConteiner = styled.header`
   background-color: rgb(26, 26, 26); /* Cor escura como na foto */
 `;
 
+export const Img = styled.img`
+  width: 70px;
+  height: 70px;
+
+  object-fit: contain;
+
+  border-radius: 50%; /* Logo redondo, como na foto */
+  cursor: pointer;
+`;
+
 export const Nav = styled.nav`
   display: flex;
   align-items: center;
 
   gap: 30px; /* Espaço entre cada link */
+
   .uteis {
     display: flex;
     position: relative; /* ESSENCIAL para a linha ::after funcionar */
