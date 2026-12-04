@@ -60,8 +60,6 @@ export function Login() {
         }
       );
       putUserData(userData);
-      // 2. Salva a variável 'token' que recebemos lá em cima no localStorage
-      //localStorage.setItem('token', token);
     } catch (error) {
       console.error(error);
     }

@@ -12,8 +12,22 @@ export const UserProvider = ({ children }) => {
     localStorage.setItem('burger:userData', JSON.stringify(userInfo));
   };
 
+  const logout = () => {
+    setUserInfo(userInfo);
+
+    localStorage.removeItem('burger:userData', JSON.stringify(userInfo));
+  };
+
+  useEffect(() => {
+    const userInfoLocalStorage = localStorage.getItem('devburger: userData');
+
+    if (userInfoLocalStorage) {
+      setUserInfo(JSON.parse(userInfoLocalStorage));
+    }
+  }, []);
+
   return (
-    <UserContext.Provider value={{ userInfo, putUserData }}>
+    <UserContext.Provider value={{ userInfo, putUserData, logout }}>
       {children}
     </UserContext.Provider>
   );
