@@ -7,7 +7,7 @@ export function Header() {
   const navigate = useNavigate();
 
   const returnHome = () => {
-    navigate('/Cadrastro');
+    navigate('/Login');
   };
 
   return (
