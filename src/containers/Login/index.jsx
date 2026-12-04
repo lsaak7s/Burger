@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import * as yup from 'yup';
 
 import { Button } from '../../components/button';
+import { useUser } from '../../hooks/UserContext';
 import { api } from '../../services/api';
 import {
   Conteiner,
@@ -22,6 +23,7 @@ import {
 
 export function Login() {
   const navigate = useNavigate();
+  const putUserData = useUser();
   const schema = yup
     .object({
       email: yup.string().email('Formato Errado').required('Cade o email?'),
@@ -39,9 +41,7 @@ export function Login() {
   const onSubmit = async (data) => {
     try {
       // 1. Extrai o token diretamente da resposta do axios dentro do toast.promise
-      const {
-        data: { token },
-      } = await toast.promise(
+      const { data: userData } = await toast.promise(
         api.post('/Login', {
           email: data.email,
           password: data.password,
@@ -59,9 +59,7 @@ export function Login() {
           error: 'Deu ruim filho',
         }
       );
-
-      // 2. Salva a variável 'token' que recebemos lá em cima no localStorage
-      localStorage.setItem('token', token);
+      putUserData(userData);
     } catch (error) {
       console.error(error);
     }
