@@ -23,7 +23,7 @@ import {
 
 export function Login() {
   const navigate = useNavigate();
-  const putUserData = useUser();
+  const { putUserData } = useUser();
   const schema = yup
     .object({
       email: yup.string().email('Formato Errado').required('Cade o email?'),
@@ -60,6 +60,7 @@ export function Login() {
         }
       );
       putUserData(userData);
+      console.log('Resposta do servidor:', userData);
     } catch (error) {
       console.error(error);
     }
