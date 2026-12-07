@@ -3,8 +3,8 @@ import styled from 'styled-components';
 export const HeaderConteiner = styled.header``;
 export const Navigation = styled.nav`
   display: flex;
-  justify-content: center; /* Joga o logo pra esquerda e o menu pra direita */
-  align-items: center; /* Alinha tudo verticalmente no centro */
+  align-items: center;
+  justify-content: space-between;
 
   width: 100%;
 
@@ -14,29 +14,34 @@ export const Navigation = styled.nav`
 `;
 
 export const Nav = styled.nav`
-  .Contatos {
-    font-size: 20px;
+  display: flex;
+  align-items: center;
 
-    color: rgb(255, 255, 255);
+  font-size: 20px;
+  gap: 30px;
+  color: rgb(255, 255, 255);
 
+  cursor: pointer;
+  .Logo {
     cursor: pointer;
   }
 `;
 
-export const Img = styled.img`
-  width: 70px;
-  height: 70px;
-
-  object-fit: contain;
-
-  border-radius: 50%; /* Logo redondo, como na foto */
-  cursor: pointer;
-`;
-
 export const Option = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 20px;
   font-size: 20px;
 
   color: rgb(255, 255, 255);
 
   cursor: pointer;
+  .User {
+    color: rgb(129, 44, 193);
+  }
+  .Sair {
+    color: rgb(193, 44, 44);
+  }
 `;
+
+export const UserContent = styled.div``;

@@ -1,8 +1,18 @@
-import { UserGearIcon, ShoppingCartIcon } from '@phosphor-icons/react';
+import {
+  UserGearIcon,
+  ShoppingCartIcon,
+  HamburgerIcon,
+} from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 
-import logo from '../../assets/logo1.jpg';
-import { HeaderConteiner, Navigation, Nav, Img, Option } from './styles.js';
+//import logo from '../../assets/logo1.jpg';
+import {
+  HeaderConteiner,
+  Navigation,
+  Nav,
+  Option,
+  UserContent,
+} from './styles.js';
 
 export function Header() {
   const navigate = useNavigate();
@@ -15,12 +25,17 @@ export function Header() {
     <HeaderConteiner>
       <Navigation>
         <Nav>
-          <Img src={logo} alt="Logo Burger" onClick={returnHome} />
-          <span className="Contatos">Contatos</span>
+          <HamburgerIcon size={50} className="Logo" onClick={returnHome} />
+          <p className="Contatos">Contatos</p>
         </Nav>
         <Option>
-          <UserGearIcon color="#ffffff" size={30} />
-          <p className="Conta">Conta</p>
+          <UserContent>
+            <UserGearIcon color="#ffffff" size={30} />
+            <p className="Conta">
+              Olá, <span className="User">isaac</span>
+            </p>
+            <p className="Sair">Sair</p>
+          </UserContent>
           <ShoppingCartIcon size={30} />
           <p className="Carrinho">Carrinho</p>
         </Option>
