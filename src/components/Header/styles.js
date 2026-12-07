@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 
+
 export const HeaderConteiner = styled.header`
   display: flex;
   justify-content: center; /* Joga o logo pra esquerda e o menu pra direita */
