@@ -1,10 +1,15 @@
-import Cart from '../../assets/svg/cart.svg';
+import { ShoppingCartIcon } from '@phosphor-icons/react';
+
 import { ContainerButton } from './styles';
 
 export function CardButton({ ...props }) {
   return (
     <ContainerButton {...props}>
-      <img src={Cart} alt="Carrinho de compras" />
+      <ShoppingCartIcon
+        size={32}
+        alt="Carrinho de compras"
+        className="CartIcon"
+      />
     </ContainerButton>
   );
 }
