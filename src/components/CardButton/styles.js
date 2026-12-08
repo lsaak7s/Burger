@@ -15,9 +15,10 @@ export const ContainerButton = styled.button`
 
   transition: background-color 0.2s ease-in-out;
 
-  img {
+  .CartIcon {
     width: 24px; /* Tamanho proporcional para o ícone do carrinho */
     height: 24px;
+
     filter: brightness(0) invert(1); /* Transforma o ícone preto/azul em branco */
   }
 
