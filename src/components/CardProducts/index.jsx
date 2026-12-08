@@ -4,8 +4,6 @@ import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 
 export function CardProducts({ products }) {
-  console.log(products); // Agora vai aparecer o objeto certo!
-
   if (!products) return null;
 
   return (

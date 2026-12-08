@@ -3,9 +3,8 @@ import {
   ShoppingCartIcon,
   HamburgerIcon,
 } from '@phosphor-icons/react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useResolvedPath } from 'react-router-dom';
 
-//import logo from '../../assets/logo1.jpg';
 import {
   HeaderConteiner,
   Navigation,
@@ -17,15 +16,22 @@ import {
 export function Header() {
   const navigate = useNavigate();
 
+  const pag = useResolvedPath();
+
+  const pathname = pag;
+
   const returnHome = () => {
     navigate('/Home');
   };
+
+  console.log(pathname);
 
   return (
     <HeaderConteiner>
       <Navigation>
         <Nav>
           <HamburgerIcon size={50} className="Logo" onClick={returnHome} />
+          <hr></hr>
           <p className="Contatos">Contatos</p>
         </Nav>
         <Option>

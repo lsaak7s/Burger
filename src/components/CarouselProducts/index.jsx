@@ -24,8 +24,6 @@ export function CarouselProducts() {
           };
         });
       setOffers(onlyOffers);
-
-      console.log(data);
     }
     loadProducts();
   }, []);

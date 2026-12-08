@@ -14,17 +14,22 @@ export const Navigation = styled.nav`
 `;
 
 export const Nav = styled.nav`
+  .Logo {
+    cursor: pointer;
+  }
+
+  hr {
+    height: 40px;
+  }
   display: flex;
   align-items: center;
 
   font-size: 20px;
   gap: 30px;
+
   color: rgb(255, 255, 255);
 
   cursor: pointer;
-  .Logo {
-    cursor: pointer;
-  }
 `;
 
 export const Option = styled.div`
