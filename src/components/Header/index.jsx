@@ -29,8 +29,8 @@ export function Header() {
           <p className="Contatos">Contatos</p>
         </Nav>
         <Option>
+          <UserGearIcon color="#ffffff" size={40} />
           <UserContent>
-            <UserGearIcon color="#ffffff" size={30} />
             <p className="Conta">
               Olá, <span className="User">isaac</span>
             </p>
