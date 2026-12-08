@@ -3,8 +3,9 @@ import {
   ShoppingCartIcon,
   HamburgerIcon,
 } from '@phosphor-icons/react';
-import { useResolvedPath } from 'react-router-dom';
+import { useResolvedPath, useNavigate } from 'react-router-dom';
 
+import { useUser } from '../../hooks/UserContext.jsx';
 import {
   Navigation,
   Nav,
@@ -17,8 +18,16 @@ import {
 
 export function Header() {
   const { pathname } = useResolvedPath();
+  const navigate = useNavigate();
 
-  console.log(pathname);
+  const { userInfo, logout } = useUser();
+
+  function logoutUser() {
+    logout();
+    navigate('/Login');
+  }
+
+  console.log(userInfo.name);
 
   return (
     <Navigation>
@@ -53,10 +62,12 @@ export function Header() {
         <UserGearIcon size={40} />
         <UserContent>
           <p className="Conta">
-            Olá, <span className="User">isaac</span>
+            Olá, <span className="User">{userInfo.name}</span>
           </p>
 
-          <p className="Sair">Sair</p>
+          <p className="Sair" onClick={logoutUser}>
+            Sair
+          </p>
         </UserContent>
       </Option>
     </Navigation>
