@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 
-export const HeaderConteiner = styled.header``;
 export const Navigation = styled.nav`
   display: flex;
   align-items: center;
@@ -14,20 +13,31 @@ export const Navigation = styled.nav`
 `;
 
 export const Nav = styled.nav`
-  .Logo {
-    cursor: pointer;
-  }
-
   hr {
     height: 40px;
   }
+
   display: flex;
   align-items: center;
 
-  font-size: 20px;
   gap: 30px;
+`;
 
-  color: rgb(255, 255, 255);
+export const LogoWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  .Logo {
+    color: ${(props) => (props.$isActiveHome ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
+  }
+`;
+
+export const ContatosWrapper = styled.div`
+  color: ${(props) => (props.$isActiveMenu ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
+
+  font-size: 20px;
 
   cursor: pointer;
 `;
