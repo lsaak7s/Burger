@@ -27,8 +27,6 @@ export function Header() {
     navigate('/Login');
   }
 
-  console.log(userInfo.name);
-
   return (
     <Navigation>
       <Nav>
