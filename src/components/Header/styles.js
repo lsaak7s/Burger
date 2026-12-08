@@ -1,4 +1,7 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
+
+const fontSizeLow = '22px';
 
 export const Navigation = styled.nav`
   display: flex;
@@ -14,7 +17,7 @@ export const Navigation = styled.nav`
 
 export const Nav = styled.nav`
   hr {
-    height: 40px;
+    height: 35px;
   }
 
   display: flex;
@@ -23,21 +26,21 @@ export const Nav = styled.nav`
   gap: 30px;
 `;
 
-export const LogoWrapper = styled.div`
+export const LogoWrapper = styled(Link)`
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 
   .Logo {
-    color: ${(props) => (props.$isActiveHome ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
+    color: ${(props) => (props.$isActive ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
   }
 `;
 
-export const ContatosWrapper = styled.div`
-  color: ${(props) => (props.$isActiveMenu ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
+export const MenuWrapper = styled(Link)`
+  color: ${(props) => (props.$isActive ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
 
-  font-size: 20px;
+  font-size: ${fontSizeLow};
 
   cursor: pointer;
 `;
@@ -46,7 +49,11 @@ export const Option = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
-  font-size: 20px;
+  font-size: ${fontSizeLow};
+
+  hr {
+    height: 35px;
+  }
 
   color: rgb(255, 255, 255);
 
@@ -57,6 +64,15 @@ export const Option = styled.div`
   .Sair {
     color: rgb(193, 44, 44);
   }
+`;
+
+export const CartWrapper = styled(Link)`
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: ${(props) => (props.$isActive ? 'rgb(129, 44, 193)' : 'rgb(255, 255, 255)')};
 `;
 
 export const UserContent = styled.div``;

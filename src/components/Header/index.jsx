@@ -3,7 +3,7 @@ import {
   ShoppingCartIcon,
   HamburgerIcon,
 } from '@phosphor-icons/react';
-import { useNavigate, useResolvedPath } from 'react-router-dom';
+import { useResolvedPath } from 'react-router-dom';
 
 import {
   Navigation,
@@ -11,53 +11,53 @@ import {
   Option,
   UserContent,
   LogoWrapper,
-  ContatosWrapper,
+  MenuWrapper,
+  CartWrapper,
 } from './styles.js';
 
 export function Header() {
-  const navigate = useNavigate();
   const { pathname } = useResolvedPath();
-  const isHome = pathname === '/Home';
-  const isMenu = pathname === '/Menu';
-
-  const returnHome = () => {
-    navigate('/Home');
-  };
-  const returnMenu = () => {
-    navigate('/Menu');
-  };
-  const returnCart = () => {
-    navigate('/Cart');
-  };
 
   console.log(pathname);
 
   return (
     <Navigation>
       <Nav>
-        <LogoWrapper $isActiveHome={isHome} onClick={returnHome}>
+        <LogoWrapper $isActive={pathname === '/Home'} to={'/Home'}>
           <HamburgerIcon size={50} className="Logo" />
         </LogoWrapper>
 
         <hr></hr>
-        <ContatosWrapper
-          $isActiveMenu={isMenu}
-          onClick={returnMenu}
-          className="Contatos"
+
+        <MenuWrapper
+          $isActive={pathname === '/Menu'}
+          to={'/Menu'}
+          className="Menu"
         >
-          Contatos
-        </ContatosWrapper>
+          Menu
+        </MenuWrapper>
       </Nav>
+
       <Option>
-        <UserGearIcon color="#ffffff" size={40} />
+        <CartWrapper
+          $isActive={pathname === '/Carrinho'}
+          to={'/Carrinho'}
+          className="Carrinho"
+        >
+          <ShoppingCartIcon size={40} />
+          <p>Carrinho</p>
+        </CartWrapper>
+
+        <hr></hr>
+
+        <UserGearIcon size={40} />
         <UserContent>
           <p className="Conta">
             Olá, <span className="User">isaac</span>
           </p>
+
           <p className="Sair">Sair</p>
         </UserContent>
-        <ShoppingCartIcon size={30} />
-        <p className="Carrinho">Carrinho</p>
       </Option>
     </Navigation>
   );
