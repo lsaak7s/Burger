@@ -8,10 +8,11 @@ export function CardProducts({ products }) {
 
   return (
     <Container>
-      <CardImg src={products.url} alt={products.name} />
       <div>
         <p>{products.name}</p>
+        <br></br>
         <strong>{products.currentValue}</strong>
+        <CardImg src={products.url} alt={products.name} />
       </div>
       <CardButton />
     </Container>

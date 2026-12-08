@@ -1,24 +1,23 @@
 import styled from 'styled-components';
 
 export const ContainerButton = styled.button`
-  background-color: #9758a6; /* Roxo padrão do projeto */
-  border: none;
-  border-radius: 10px; /* Bordas arredondadas do botão */
-  width: 100%;
-  height: 40px;
-
   /* Flexbox para alinhar o ícone do carrinho perfeitamente no centro */
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 100%;
+  height: 40px;
+
+  background-color: #9758a6;
+  border: none;
+  border-radius: 15px;
+
   cursor: pointer;
 
   transition: background-color 0.2s ease-in-out;
 
   .CartIcon {
-    width: 24px; /* Tamanho proporcional para o ícone do carrinho */
-    height: 24px;
-
     filter: brightness(0) invert(1); /* Transforma o ícone preto/azul em branco */
   }
 
