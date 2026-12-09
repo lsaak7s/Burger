@@ -12,16 +12,11 @@ export const Container = styled.div`
 
   /* Cor de fundo cinza suave/pastel */
   background-color: rgb(215, 205, 205);
-  border-radius: 25px;
+  border-radius: 20px;
 
   /* Espaçamento interno e margem externa */
   padding: 20px;
   margin: 30px 10px 10px 10px;
-
-  position: relative;
-
-  /* Sombra leve para destacar os cards */
-  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.05);
 
   div {
     display: flex;
@@ -32,26 +27,24 @@ export const Container = styled.div`
   }
 
   p {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
-    color: #4a4a4a; /* Cor profissional para o nome */
+    color: #1a1a1a;
     margin: 0;
   }
 
   strong {
-    font-size: 22px;
-    font-weight: 700;
-    color: #212121; /* Cor escura para o preço */
+    font-size: 20px;
+    font-weight: 500;
+    color: #418b3b;
   }
 `;
 
 export const CardImg = styled.img`
-  width: 140px;
-  height: 110px;
-  object-fit: contain;
+  max-width: 140px;
+  max-height: 100px;
 
-  /* Faz a imagem subir e "flutuar" no topo do card */
-  margin-top: -60px;
-  margin-bottom: 10px;
+  margin-top: -34px;
+  margin-left: 50%;
   align-self: center;
 `;

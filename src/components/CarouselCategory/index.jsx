@@ -73,7 +73,6 @@ export function CarouselCategory() {
                 }*/
                 type="button" // Importante para botões dentro de forms ou carrosséis
                 onClick={() => {
-                  console.log('Clicou!');
                   navigate(`/Menu?category=${category.id}`);
                 }}
               >

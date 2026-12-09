@@ -60,7 +60,6 @@ export function Login() {
         }
       );
       putUserData(userData);
-      console.log('Resposta do servidor:', userData);
     } catch (error) {
       console.error(error);
     }

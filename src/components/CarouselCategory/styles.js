@@ -66,12 +66,13 @@ export const CategoryNameButton = styled.button`
   text-align: center;
 
   color: rgb(255, 255, 255);
+  border: none;
   background: rgba(0, 0, 0, 0.7);
 
   &:hover {
-    background-color: rgb(107, 73, 32);
+    opacity: 0.9;
   }
   &:active {
-    opacity: 0.8; /* Efeito visual de clique */
+    opacity: 0.5; /* Efeito visual de clique */
   }
 `;

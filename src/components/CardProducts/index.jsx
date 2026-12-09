@@ -4,16 +4,15 @@ import { CardButton } from '../CardButton';
 import { Container, CardImg } from './styles';
 
 export function CardProducts({ products }) {
-  console.log(products); // Agora vai aparecer o objeto certo!
-
   if (!products) return null;
 
   return (
     <Container>
-      <CardImg src={products.url} alt={products.name} />
       <div>
         <p>{products.name}</p>
+        <br></br>
         <strong>{products.currentValue}</strong>
+        <CardImg src={products.url} alt={products.name} />
       </div>
       <CardButton />
     </Container>
