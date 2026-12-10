@@ -48,7 +48,7 @@ export function Header() {
       <Option>
         <CartWrapper
           $isActive={pathname === '/Carrinho'}
-          to={'/Carrinho'}
+          to={'/Cart'}
           className="Carrinho"
         >
           <ShoppingCartIcon size={40} />
