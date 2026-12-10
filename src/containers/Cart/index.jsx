@@ -1,18 +1,24 @@
+import Logo1 from '../../assets/Logo1.jpg';
 import { Footer } from '../../components/footer';
 import { Header } from '../../components/Header';
-import { ContainerHeader } from './styles';
+import { OrderSummary } from '../../components/OrderSummary';
+import { CartItensView } from './../../components/CartItensView/index';
+import { ContainerHeader, NavContent, CheckoutContent } from './styles';
 
 export function Cart() {
   return (
     <ContainerHeader>
       <Header />
 
-      <nav>
-        <h1>cart</h1>
-      </nav>
-      <main>
+      <NavContent>
+        <img src={Logo1} />
+      </NavContent>
+      <CheckoutContent>
         <h1>Checkout - Pedido</h1>
-      </main>
+        <hr></hr>
+        <OrderSummary />
+        <CartItensView />
+      </CheckoutContent>
 
       <Footer />
     </ContainerHeader>

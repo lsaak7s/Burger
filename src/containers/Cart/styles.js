@@ -6,26 +6,39 @@ export const ContainerHeader = styled.nav`
 
   min-height: 100vh;
   min-width: 100%;
+`;
 
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+export const NavContent = styled.nav`
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    min-height: 193px;
-    min-width: 100%;
-
-    background-color: rgb(116, 114, 114);
+  background-color: rgb(236, 226, 199);
+  img {
+    height: 165px;
+    min-width: 10%;
   }
-  main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+`;
 
-    min-height: 193px;
-    min-width: 100%;
+export const CheckoutContent = styled.main`
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    color: rgb(97, 161, 32);
-    background-color: rgb(186, 183, 183);
+  position: relative;
+
+  min-width: 100%;
+
+  color: rgb(97, 161, 32);
+
+  :after {
+    content: '';
+    width: 100px;
+    height: 3px;
+    bottom: -0px;
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    background-color: rgb(26, 26, 26);
   }
 `;
