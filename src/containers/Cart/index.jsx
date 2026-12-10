@@ -7,8 +7,11 @@ export function Cart() {
     <ContainerHeader>
       <Header />
 
+      <nav>
+        <h1>cart</h1>
+      </nav>
       <main>
-        <h1>Cart!</h1>
+        <h1>Checkout - Pedido</h1>
       </main>
 
       <Footer />

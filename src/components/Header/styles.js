@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 const fontSizeLow = '22px';
 
-export const Navigation = styled.nav`
+export const Navigation = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -15,7 +15,7 @@ export const Navigation = styled.nav`
   background-color: rgb(26, 26, 26); /* Cor escura como na foto */
 `;
 
-export const Nav = styled.nav`
+export const Nav = styled.div`
   hr {
     height: 35px;
   }
