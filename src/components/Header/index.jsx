@@ -27,6 +27,10 @@ export function Header() {
     navigate('/Login');
   }
 
+  function fromCart() {
+    navigate('/Cart');
+  }
+
   return (
     <Navigation>
       <Nav>
@@ -47,8 +51,8 @@ export function Header() {
 
       <Option>
         <CartWrapper
-          $isActive={pathname === '/Carrinho'}
-          to={'/Carrinho'}
+          $isActive={pathname === '/Cart'}
+          onClick={fromCart}
           className="Carrinho"
         >
           <ShoppingCartIcon size={40} />
