@@ -1,14 +1,14 @@
 import { useContext, createContext, useEffect, useState } from 'react';
 
-const CartContext = createContext();
+const CartContext = createContext({});
 
 export const CartProvider = ({ children }) => {
-  const [cartProduct, setCartProduct] = useState;
-  const addProductinCart = (productId) => {};
+  const [cartProduct, setCartProduct] = useState();
+  const addProductinCart = (product) => {};
 
-  const clearCart = (productId) => {};
+  const clearCart = () => {};
 
-  const deleteProductinCart = (productId) => {};
+  const deleteProductinCart = (product) => {};
 
   const increaseProductinCart = (productId) => {};
 
