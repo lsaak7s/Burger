@@ -1,10 +1,13 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useContext, createContext, useEffect, useState } from 'react';
 
-const CartContext = createContext({});
+const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartProduct, setCartProduct] = useState();
-  const addProductinCart = (product) => {};
+  const addProductinCart = (products) => {
+    console.log(products);
+  };
 
   const clearCart = () => {};
 
@@ -31,10 +34,10 @@ export const CartProvider = ({ children }) => {
 };
 
 export const useCard = () => {
-  const context = useContext(useContext);
+  const context = useContext(CartContext);
 
   if (!context) {
-    throw new Error('user must be a valid context');
+    throw new Error('useCard precisa ser usado dentro de um CartProvider');
   }
   return context;
 };
