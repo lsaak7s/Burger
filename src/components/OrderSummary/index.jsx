@@ -1,8 +1,15 @@
+import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+
 import { useCart } from '../../hooks/CartContext';
+import api from '../../services/api';
 import { formatPrice } from '../../utils/formatprice';
 import { Container, Title, ItemsList, Item, Total } from './styles';
 
 export function OrderSummary() {
+  const [finalPrice, setFinalPrice] = useState;
+  const [deliveryTax] = useState(500);
+
   const { cartProduct } = useCart();
 
   // Filtrar apenas itens com quantity > 0 para remover "item fantasma"
