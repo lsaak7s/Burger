@@ -1,6 +1,6 @@
 import { useCart } from '../../hooks/CartContext';
 import { formatPrice } from '../../utils/formatprice';
-import { Container, Title, ItemsList, Item, Total } from './styles';
+import { Container, Title, ItemsList, Item, Total, Button } from './styles';
 
 export function OrderSummary() {
   const { cartProduct } = useCart();
@@ -34,6 +34,7 @@ export function OrderSummary() {
         <span>Total</span>
         <span>{formattedTotal}</span>
       </Total>
+      <Button />
     </Container>
   );
 }
