@@ -1,8 +1,14 @@
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+
 import { useCart } from '../../hooks/CartContext';
+import { api } from '../../services/api';
 import { formatPrice } from '../../utils/formatprice';
-import { Container, Title, ItemsList, Item, Total, Button } from './styles';
+import { Button } from '../index';
+import { Container, Title, ItemsList, Item, Total } from './styles';
 
 export function OrderSummary() {
+  const Navigate = useNavigate();
   const { cartProduct } = useCart();
 
   // Filtrar apenas itens com quantity > 0 para remover "item fantasma"
@@ -24,6 +30,33 @@ export function OrderSummary() {
 
   const formattedTotal = formatPrice(total);
 
+  const submitOrder = async () => {
+    const products = cartProduct.map((product) => {
+      return { id: product.id, quantity: product.quantity };
+    });
+
+    try {
+      const { status } = await api.post('/Pedidos', products, {
+        validateStatus: () => true,
+      });
+
+      if (status === 200 || status === 201) {
+        setTimeout(() => {
+          Navigate('/Home');
+        }, 2000);
+
+        toast.success('Conta ja criada');
+      } else if (status === 400) {
+        toast.error('Conta ja criada');
+      } else {
+        throw new Error();
+      }
+      // eslint-disable-next-line no-unused-vars
+    } catch (error) {
+      toast.error('Conta ja criada');
+    }
+  };
+
   return (
     <Container>
       <Title>Resumo do Pedido</Title>
@@ -34,7 +67,7 @@ export function OrderSummary() {
         <span>Total</span>
         <span>{formattedTotal}</span>
       </Total>
-      <Button />
+      <Button onClinck={submitOrder}>Fazer pedido</Button>
     </Container>
   );
 }
