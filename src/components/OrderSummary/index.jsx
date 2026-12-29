@@ -36,10 +36,12 @@ export function OrderSummary() {
     });
 
     try {
+      const token = localStorage.getItem('token'); // ou onde você guarda o token
       const { status } = await api.post(
         '/Pedidos',
         { products },
         {
+          headers: { Authorization: `Bearer ${token}` }, // ESSENCIAL para passar pelo authMidllewares
           validateStatus: () => true,
         }
       );
