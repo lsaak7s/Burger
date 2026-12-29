@@ -7,10 +7,17 @@ import { formatPrice } from '../../utils/formatprice';
 import { Container, Title, ItemsList, Item, Total } from './styles';
 
 export function OrderSummary() {
-  const [finalPrice, setFinalPrice] = useState;
+  const [finalPrice, setFinalPrice] = useState(0);
   const [deliveryTax] = useState(500);
 
-  const { cartProduct } = useCart();
+  const { cartProduct, clearCart } = useCart();
+
+  useEffect(() => {
+    const allProducts = cartProduct.reduce((acc, current) => {
+      return current.price * current.quantity + acc;
+    }, 0);
+    setFinalPrice[allProducts];
+  }, [cartProduct]);
 
   // Filtrar apenas itens com quantity > 0 para remover "item fantasma"
   const validItems = cartProduct.filter((prd) => prd.quantity > 0);
