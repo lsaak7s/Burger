@@ -9,7 +9,7 @@ import { Container, Title, ItemsList, Item, Total } from './styles';
 
 export function OrderSummary() {
   const Navigate = useNavigate();
-  const { cartProduct } = useCart();
+  const { cartProduct, clearCart } = useCart();
 
   // Filtrar apenas itens com quantity > 0 para remover "item fantasma"
   const validItems = cartProduct.filter((prd) => prd.quantity > 0);
@@ -36,20 +36,25 @@ export function OrderSummary() {
     });
 
     try {
-      const { status } = await api.post('/Pedidos', products, {
-        validateStatus: () => true,
-      });
+      const { status } = await api.post(
+        '/Pedidos',
+        { products },
+        {
+          validateStatus: () => true,
+        }
+      );
 
       if (status === 200 || status === 201) {
-        setTimeout(() => {
-          Navigate('/Home');
-        }, 2000);
+        // ✅ CORREÇÃO: Mensagem correta para Pedido
+        toast.success('Pedido realizado com sucesso!');
 
-        toast.success('Conta ja criada');
+        Navigate('/Home'); // Ou use navigate('/Home') se preferir
+        clearCart();
       } else if (status === 400) {
-        toast.error('Conta ja criada');
+        // ✅ CORREÇÃO: Mensagem de erro específica
+        toast.error('Erro ao processar os itens do pedido.');
       } else {
-        throw new Error();
+        toast.error('Erro no servidor ao criar o pedido.');
       }
       // eslint-disable-next-line no-unused-vars
     } catch (error) {
@@ -67,7 +72,7 @@ export function OrderSummary() {
         <span>Total</span>
         <span>{formattedTotal}</span>
       </Total>
-      <Button onClinck={submitOrder}>Fazer pedido</Button>
+      <Button onClick={submitOrder}>Fazer pedido</Button>
     </Container>
   );
 }
