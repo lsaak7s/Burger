@@ -37,7 +37,7 @@ export function OrderSummary() {
 
     try {
       const token = localStorage.getItem('token'); // ou onde você guarda o token
-      const { status } = await api.post(
+      const response = await api.post(
         '/Pedidos',
         { products },
         {
@@ -46,21 +46,26 @@ export function OrderSummary() {
         }
       );
 
-      if (status === 200 || status === 201) {
-        // ✅ CORREÇÃO: Mensagem correta para Pedido
+      if (response.status === 200 || response.status === 201) {
         toast.success('Pedido realizado com sucesso!');
-
         Navigate('/Home'); // Ou use navigate('/Home') se preferir
         clearCart();
-      } else if (status === 400) {
-        // ✅ CORREÇÃO: Mensagem de erro específica
+      } else if (response.status === 400) {
         toast.error('Erro ao processar os itens do pedido.');
       } else {
         toast.error('Erro no servidor ao criar o pedido.');
       }
-      // eslint-disable-next-line no-unused-vars
     } catch (error) {
-      toast.error('Conta ja criada');
+      if (error.response) {
+        // O servidor respondeu com um status diferente de 2xx
+        toast.error(error.response.data.error || 'Erro desconhecido');
+      } else if (error.request) {
+        // A requisição foi feita, mas não houve resposta
+        toast.error('Erro de conexão com o servidor.');
+      } else {
+        // Algo aconteceu ao preparar a requisição
+        toast.error('Erro ao preparar a requisição.');
+      }
     }
   };
 
