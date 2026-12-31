@@ -37,7 +37,7 @@ export function OrderSummary() {
 
     try {
       const token = localStorage.getItem('token'); // ou onde você guarda o token
-      const response = await api.post(
+      const res = await api.post(
         '/Pedidos',
         { products },
         {
@@ -46,20 +46,20 @@ export function OrderSummary() {
         }
       );
 
-      if (response.status === 200 || response.status === 201) {
+      if (res.status === 200 || res.status === 201) {
         toast.success('Pedido realizado com sucesso!');
         Navigate('/Home'); // Ou use navigate('/Home') se preferir
         clearCart();
-      } else if (response.status === 400) {
+      } else if (res.status === 400) {
         toast.error('Erro ao processar os itens do pedido.');
       } else {
         toast.error('Erro no servidor ao criar o pedido.');
       }
     } catch (error) {
-      if (error.response) {
+      if (error.res) {
         // O servidor respondeu com um status diferente de 2xx
-        toast.error(error.response.data.error || 'Erro desconhecido');
-      } else if (error.request) {
+        toast.error(error.res.data.error || 'Erro desconhecido');
+      } else if (error.req) {
         // A requisição foi feita, mas não houve resposta
         toast.error('Erro de conexão com o servidor.');
       } else {
